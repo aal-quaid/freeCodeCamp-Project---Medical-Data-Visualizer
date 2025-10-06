@@ -15,12 +15,17 @@ df[['gluc','cholesterol']] = (df[['gluc','cholesterol']] > 1).astype(int)
 # 4
 def draw_cat_plot():
     # 5
-    df_cat = pd.melt(df, id_vars=['cardio'], value_vars=['active', 'alco', 'cholesterol', 'gluc', 'overweight', 'smoke'])
+    df_cat = pd.melt(
+        df, id_vars=['cardio'], 
+        value_vars=['active', 'alco', 'cholesterol', 'gluc', 'overweight', 'smoke']
+    )
 
 
 
     # 6
-    df_cat = pd.DataFrame(df_cat.groupby(['cardio', 'variable', 'value']).size().reset_index(name='total'))
+    df_cat = pd.DataFrame(
+        df_cat.groupby(['cardio', 'variable', 'value']).size().reset_index(name='total')
+        )
 
     
 
@@ -29,7 +34,14 @@ def draw_cat_plot():
 
 
     # 8
-    fig = sns.catplot(x='variable', y='total', hue='value', col='cardio', data=df_cat, kind='bar').fig
+    fig = sns.catplot(
+        x='variable', 
+        y='total', 
+        hue='value', 
+        col='cardio', 
+        data=df_cat, 
+        kind='bar'
+    ).fig
 
 
 
@@ -41,11 +53,11 @@ def draw_cat_plot():
 # 10
 def draw_heat_map():
     # 11
-    df_heat = df[(df['ap_lo'] <= df['ap_hi'])
-    & (df['height'] >= df['height'].quantile(0.025))
-    & (df['height'] <= df['height'].quantile(0.975))
-    & (df['weight'] >= df['weight'].quantile(0.025))
-    & (df['weight'] <= df['weight'].quantile(0.975))]
+    df_heat = df[(df['ap_lo'] <= df['ap_hi']) & 
+    (df['height'] >= df['height'].quantile(0.025)) & 
+    (df['height'] <= df['height'].quantile(0.975)) & 
+    (df['weight'] >= df['weight'].quantile(0.025)) & 
+    (df['weight'] <= df['weight'].quantile(0.975))]
 
     # 12
     corr = df_heat.corr()
